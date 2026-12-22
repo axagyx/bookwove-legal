@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy · Bookwove</title>
+    <meta
+      name="description"
+      content="Bookwove (cl.bookwove.app) Privacy Policy: Supabase, Google AdMob (UMP/GDPR), RevenueCat, Open Library, credits, and copyright takedown."
+    />
+    <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #191815;
+        --surface: #252420;
+        --raised: #302e29;
+        --line: #3b3832;
+        --text: #faf3e8;
+        --muted: #bbb3a7;
+        --accent: #b9d2a2;
+        --serif: 'Fraunces', Georgia, serif;
+        --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.65 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 740px;
+        margin: 0 auto;
+        padding: 40px 22px 72px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 32px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font: 400 24px/1 var(--serif);
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav a[aria-current='page'] {
+        color: var(--accent);
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+      }
+
+      .lang-switch button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 700 12px/1 var(--sans);
+        padding: 6px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+      }
+
+      .lang-switch button[aria-pressed='true'] {
+        background: var(--accent);
+        color: var(--bg);
+      }
+
+      [data-lang] {
+        display: none;
+      }
+
+      html[data-active-lang='en'] [data-lang='en'],
+      html[data-active-lang='es'] [data-lang='es'] {
+        display: block;
+      }
+
+      html[data-active-lang='en'] span[data-lang='en'],
+      html[data-active-lang='es'] span[data-lang='es'] {
+        display: inline;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      h1 {
+        font: 400 36px/1.15 var(--serif);
+        margin: 10px 0 8px;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        font: 400 23px/1.25 var(--serif);
+        margin: 34px 0 12px;
+        color: var(--text);
+      }
+
+      p,
+      li {
+        color: var(--muted);
+      }
+
+      strong {
+        color: var(--text);
+      }
+
+      ul {
+        padding-left: 20px;
+        margin: 10px 0 16px;
+      }
+
+      li {
+        margin-bottom: 8px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+        margin: 22px 0;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      code {
+        background: var(--raised);
+        color: var(--text);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.92em;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+    </style>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var saved = null;
+        try {
+          saved = window.localStorage.getItem('bookwove:docs_lang');
+        } catch (e) {}
+        var browser = (navigator.language || 'en').toLowerCase().slice(0, 2);
+        var lang =
+          urlLang === 'es' || urlLang === 'en'
+            ? urlLang
+            : saved === 'es' || saved === 'en'
+              ? saved
+              : browser === 'es'
+                ? 'es'
+                : 'en';
+        document.documentElement.setAttribute('data-active-lang', lang);
+        document.documentElement.lang = lang;
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="brand" href="./privacy.html">
+          <svg width="28" height="28" viewBox="0 0 512 512" aria-hidden="true">
+            <rect x="117.33" y="125.87" width="51.2" height="260.27" rx="12.8" transform="rotate(-14 142.93 256)" fill="#ffaf79" />
+            <rect x="230.40" y="125.87" width="51.2" height="260.27" rx="12.8" transform="rotate(14 256 256)" fill="#a4d6b1" />
+            <rect x="343.47" y="125.87" width="51.2" height="260.27" rx="12.8" transform="rotate(-14 369.07 256)" fill="#d2b0f8" />
+          </svg>
+          Bookwove
+        </a>
+        <div class="header-right">
+          <nav aria-label="Legal">
+            <a href="./terms.html">
+              <span data-lang="en">Terms</span>
+              <span data-lang="es">Términos</span>
+            </a>
+            <a href="./privacy.html" aria-current="page">
+              <span data-lang="en">Privacy</span>
+              <span data-lang="es">Privacidad</span>
+            </a>
+            <a href="./delete-account.html">
+              <span data-lang="en">Delete account</span>
+              <span data-lang="es">Eliminar cuenta</span>
+            </a>
+          </nav>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ENGLISH -->
+      <main data-lang="en">
+        <span class="eyebrow">Legal document · Google Play</span>
+        <h1>Privacy Policy</h1>
+        <p>
+          <strong>Last updated:</strong> December 22, 2026 ·
+          <strong>Application:</strong> Bookwove (<code>cl.bookwove.app</code>)
+        </p>
+
+        <div class="card">
+          <strong>Plain-language summary:</strong> Bookwove is a social reading network and personal
+          reading journal. Entries marked <strong>Private</strong> can only be read by you. We never
+          sell your personal data, and you can permanently delete your account and all data directly
+          from inside the app.
+        </div>
+
+        <h2>1. Information we collect</h2>
+        <ul>
+          <li>
+            <strong>Account &amp; profile data:</strong> email address, unique username
+            (<code>@username</code>), display name, bio, accent color, Top 4 books, and optional
+            profile image.
+          </li>
+          <li>
+            <strong>Reading activity:</strong> books in your library, reading statuses, progress,
+            dates, half-star ratings, reviews, tags, and collections (lists and projects).
+          </li>
+          <li>
+            <strong>Reading journal:</strong> reflections, first impressions, predictions, quotes,
+            and notes. Every entry has an explicit privacy toggle (<strong>Private</strong> by
+            default, or <strong>Public</strong> if you choose to share it). Highlights imported from
+            Kindle are always saved as private.
+          </li>
+          <li>
+            <strong>Custom covers (Pro):</strong> custom cover images uploaded or selected by Pro
+            subscribers are stored strictly privately for that user and are never displayed on the
+            public Feed or other users' profiles.
+          </li>
+          <li>
+            <strong>Social &amp; moderation data:</strong> follows, likes, comments, notifications,
+            content reports, and blocked users.
+          </li>
+        </ul>
+
+        <h2>2. Privacy of your personal journal</h2>
+        <p>
+          Our database enforces strict <strong>Row Level Security (RLS)</strong> policies: any
+          journal entry with <code>is_public = false</code> and any private list can only be read,
+          edited, or deleted by its authenticated owner.
+        </p>
+
+        <h2>3. Third-party services</h2>
+        <ul>
+          <li>
+            <strong>Supabase (Authentication &amp; Database):</strong> securely hosts user accounts,
+            profiles, libraries, journals, and social interactions over encrypted HTTPS/TLS.
+          </li>
+          <li>
+            <strong>Open Library (Internet Archive):</strong> receives only book search queries
+            (title, author, or ISBN) to retrieve factual book metadata and on-the-fly descriptions
+            (cached temporarily for up to 24 hours). We never send your email or journal entries to
+            Open Library.
+          </li>
+          <li>
+            <strong>Google AdMob &amp; UMP Consent (free accounts only):</strong> shows only a
+            discreet banner ad on the Explore and Stats screens to free users. In the European
+            Economic Area (EEA), UK, and Switzerland, Bookwove uses Google's User Messaging Platform
+            (UMP) to request GDPR ad consent before displaying ads. AdMob may process device
+            advertising identifiers and technical diagnostics under the
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"
+              >Google Privacy Policy</a
+            >. <strong>Bookwove Pro</strong> subscribers see zero ads and never initialize ad
+            banners.
+          </li>
+          <li>
+            <strong>RevenueCat &amp; Google Play Billing (optional subscriptions):</strong> securely
+            manage optional <strong>Bookwove Pro</strong> monthly or annual subscriptions. Bookwove
+            never receives or stores payment card details—only your Pro entitlement status linked to
+            your account ID.
+          </li>
+        </ul>
+
+        <h2>4. How we use your data &amp; no data selling</h2>
+        <p>
+          We use your data exclusively to operate Bookwove: syncing your library across devices,
+          computing your reading statistics, rendering your social feed, preventing abuse (reports
+          and blocks), and validating optional Pro access.
+          <strong>We never sell or rent your personal data to third parties.</strong>
+        </p>
+
+        <h2>5. Your rights, export &amp; data deletion</h2>
+        <ul>
+          <li>
+            <strong>Access &amp; editing:</strong> edit your profile, readings, reviews, and journal
+            entries anytime inside the app.
+          </li>
+          <li>
+            <strong>Immediate full deletion:</strong> permanently delete your account and all data
+            anytime via <strong>Profile → Settings → Account &amp; data → Delete my account and all my data</strong>.
+            See step-by-step instructions on our
+            <a href="./delete-account.html">account deletion page</a>.
+          </li>
+        </ul>
+
+        <h2>6. Third-party credits &amp; licenses</h2>
+        <ul>
+          <li>
+            <strong>Bibliographic catalog:</strong> factual metadata and on-the-fly descriptions by
+            <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>
+            (Internet Archive).
+          </li>
+          <li>
+            <strong>Typefaces:</strong> <strong>Fraunces</strong> (Undercase Type) and
+            <strong>DM Sans</strong> (Colophon Foundry), distributed under the
+            <strong>SIL Open Font License 1.1 (SIL OFL)</strong>.
+          </li>
+          <li>
+            <strong>Background artwork:</strong> based on <strong>Katsushika Hokusai</strong>
+            (<em>Thirty-Six Views of Mount Fuji</em>), <strong>public domain</strong>.
+          </li>
+          <li>
+            <strong>Non-affiliation:</strong> Bookwove is not affiliated with, sponsored by, or
+            endorsed by Goodreads, The StoryGraph, or Amazon Kindle.
+          </li>
+        </ul>
+
+        <h2>7. Children's privacy</h2>
+        <p>
+          Bookwove is intended for users aged <strong>13 and older</strong> (or the minimum digital
+          consent age in your jurisdiction). We do not knowingly collect data from children under
+          this age. Contact us if you believe a minor created an account without authorization and
+          we will remove it immediately.
+        </p>
+
+        <h2>8. Contact &amp; copyright takedown (DMCA)</h2>
+        <div class="card">
+          <p style="margin-top: 0">
+            <strong>General &amp; privacy inquiries:</strong>
+            <a href="mailto:bookwove.app@gmail.com">bookwove.app@gmail.com</a>
+          </p>
+          <p style="margin-bottom: 0">
+            <strong>Copyright takedown notices (DMCA):</strong> email
+            <a href="mailto:bookwove.app@gmail.com?subject=DMCA%20%2F%20Copyright%20Takedown"
+              >bookwove.app@gmail.com</a
+            >
+            with subject <code>DMCA / Copyright Takedown</code> identifying the copyrighted work and
+            exact location in the app for prompt review and removal.
+          </p>
+        </div>
+      </main>
+
+      <!-- ESPAÑOL -->
+      <main data-lang="es">
+        <span class="eyebrow">Documento legal · Google Play</span>
+        <h1>Política de Privacidad</h1>
+        <p>
+          <strong>Última actualización:</strong> 22 de diciembre de 2026 ·
+          <strong>Aplicación:</strong> Bookwove (<code>cl.bookwove.app</code>)
+        </p>
+
+        <div class="card">
+          <strong>Resumen claro:</strong> Bookwove es una red social y diario personal de lectura.
+          Tus entradas marcadas como <strong>Privadas</strong> solo pueden ser leídas por ti. Nunca
+          vendemos tus datos personales y puedes exportar o eliminar permanentemente tu cuenta y
+          todos tus datos directamente desde la aplicación.
+        </div>
+
+        <h2>1. Información que recopilamos</h2>
+        <ul>
+          <li>
+            <strong>Datos de cuenta y perfil:</strong> correo electrónico, nombre de usuario
+            (<code>@username</code>), nombre visible, biografía, color de acento, Top 4 de libros y
+            foto de perfil si decides añadirla.
+          </li>
+          <li>
+            <strong>Actividad de lectura:</strong> libros agregados a tu biblioteca, estados de
+            lectura, progreso, fechas, notas con medias estrellas, reviews, etiquetas y colecciones
+            (listas y proyectos).
+          </li>
+          <li>
+            <strong>Diario de lectura:</strong> reflexiones, primeras impresiones, predicciones,
+            citas y notas. Cada entrada tiene un control explícito de privacidad
+            (<strong>Privado</strong> por defecto o <strong>Público</strong> si decides compartirla).
+            Las citas importadas desde Kindle se guardan siempre como privadas.
+          </li>
+          <li>
+            <strong>Portadas personalizadas (Pro):</strong> las portadas subidas o elegidas por
+            usuarios Pro se almacenan únicamente de forma local/privada para el propio usuario y
+            nunca se muestran en el Feed público ni a otros perfiles.
+          </li>
+          <li>
+            <strong>Interacciones sociales y moderación:</strong> usuarios que sigues, me gusta,
+            comentarios, notificaciones, reportes de contenido y bloqueos de usuarios.
+          </li>
+        </ul>
+
+        <h2>2. Privacidad de tu diario personal</h2>
+        <p>
+          En nuestra base de datos aplicamos reglas estrictas de seguridad a nivel de fila
+          (<strong>Row Level Security</strong>): cualquier entrada del diario con
+          <code>is_public = false</code> y cualquier lista privada solo pueden ser consultadas,
+          editadas o eliminadas por su propio autor autenticado.
+        </p>
+
+        <h2>3. Servicios de terceros que utiliza la aplicación</h2>
+        <ul>
+          <li>
+            <strong>Supabase (Autenticación y Base de Datos):</strong> aloja de forma segura las
+            cuentas de usuario, perfiles, biblioteca, diario e interacciones sociales mediante
+            conexiones cifradas HTTPS/TLS.
+          </li>
+          <li>
+            <strong>Open Library (Internet Archive):</strong> consultamos exclusivamente los
+            términos de búsqueda (título, autor o ISBN) para obtener metadatos fácticos de libros y
+            descripciones al vuelo (con caché temporal máxima de 24 horas). No enviamos tu correo ni
+            tu diario a Open Library.
+          </li>
+          <li>
+            <strong>Google AdMob y Consentimiento UMP (solo usuarios gratuitos):</strong> muestra
+            únicamente un banner discreto en las pantallas de Explorar y Estadísticas a las cuentas
+            gratuitas. En el Espacio Económico Europeo (EEE), Reino Unido y Suiza, Bookwove solicita
+            consentimiento GDPR mediante Google UMP antes de mostrar anuncios. AdMob puede recopilar
+            identificadores publicitarios del dispositivo según la
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer"
+              >Política de Privacidad de Google</a
+            >. Los suscriptores de <strong>Bookwove Pro</strong> no ven anuncios ni inicializan
+            banners publicitarios.
+          </li>
+          <li>
+            <strong>RevenueCat y Google Play Billing (suscripciones opcionales):</strong> gestionan
+            de forma segura la suscripción opcional a <strong>Bookwove Pro</strong> (plan mensual o
+            anual). Bookwove nunca recibe ni almacena los datos de tu tarjeta de pago; solo recibe
+            el estado del entitlement Pro vinculado a tu identificador de cuenta.
+          </li>
+        </ul>
+
+        <h2>4. Uso de tus datos y no venta de información</h2>
+        <p>
+          Usamos tus datos únicamente para operar la aplicación: sincronizar tu biblioteca entre
+          sesiones, calcular tus estadísticas de lectura, mostrar el feed social según las personas
+          que sigues, prevenir abusos (reportes y bloqueos) y validar el estado de tu suscripción
+          Pro. <strong>No vendemos ni alquilamos tus datos personales a terceros.</strong>
+        </p>
+
+        <h2>5. Tus derechos, exportación y eliminación de datos</h2>
+        <ul>
+          <li>
+            <strong>Acceso y corrección:</strong> puedes editar tu perfil, lecturas, reviews y
+            entradas del diario en cualquier momento desde la app.
+          </li>
+          <li>
+            <strong>Eliminación total e inmediata:</strong> puedes borrar tu cuenta y todos tus
+            datos en cualquier momento desde
+            <strong>Perfil → Ajustes → Cuenta y datos → Eliminar mi cuenta y todos mis datos</strong>.
+            Consulta la guía completa en nuestra
+            <a href="./delete-account.html">página de eliminación de cuenta</a>.
+          </li>
+        </ul>
+
+        <h2>6. Créditos y licencias de terceros</h2>
+        <ul>
+          <li>
+            <strong>Catálogo bibliográfico:</strong> datos fácticos y descripciones al vuelo
+            proporcionados por <a href="https://openlibrary.org" target="_blank" rel="noreferrer">Open Library</a>
+            (Internet Archive).
+          </li>
+          <li>
+            <strong>Tipografías:</strong> <strong>Fraunces</strong> (Undercase Type) y
+            <strong>DM Sans</strong> (Colophon Foundry), distribuidas bajo licencia
+            <strong>SIL Open Font License 1.1 (SIL OFL)</strong>.
+          </li>
+          <li>
+            <strong>Ilustración de fondo:</strong> obra de <strong>Katsushika Hokusai</strong>
+            (<em>Treinta y seis vistas del monte Fuji</em>), de <strong>dominio público</strong>.
+          </li>
+          <li>
+            <strong>No afiliación:</strong> Bookwove no está afiliada, patrocinada ni respaldada
+            por Goodreads, The StoryGraph ni Amazon Kindle.
+          </li>
+        </ul>
+
+        <h2>7. Privacidad de menores</h2>
+        <p>
+          Bookwove está dirigida a personas mayores de <strong>13 años</strong> (o la edad mínima
+          equivalente en su país). No recopilamos conscientemente datos de menores por debajo de
+          dicha edad. Si crees que un menor creó una cuenta sin autorización, escríbenos para
+          eliminarla de inmediato.
+        </p>
+
+        <h2>8. Contacto y retiro por copyright (DMCA / Takedown)</h2>
+        <div class="card">
+          <p style="margin-top: 0">
+            <strong>Contacto general y privacidad:</strong>
+            <a href="mailto:bookwove.app@gmail.com">bookwove.app@gmail.com</a>
+          </p>
+          <p style="margin-bottom: 0">
+            <strong>Avisos de retiro por derechos de autor (DMCA / Takedown):</strong>
+            escribe a
+            <a href="mailto:bookwove.app@gmail.com?subject=DMCA%20%2F%20Retiro%20por%20copyright"
+              >bookwove.app@gmail.com</a
+            >
+            con el asunto <code>DMCA / Retiro por copyright</code> indicando la obra protegida y la
+            ubicación exacta del contenido en la app para su revisión y retiro inmediato.
+          </p>
+        </div>
+      </main>
+
+      <footer>
+        <span>Bookwove · cl.bookwove.app</span>
+        <span>
+          <a href="./terms.html">
+            <span data-lang="en">Terms of Use</span>
+            <span data-lang="es">Términos de Uso</span>
+          </a>
+          ·
+          <a href="./delete-account.html">
+            <span data-lang="en">Delete account</span>
+            <span data-lang="es">Eliminar cuenta</span>
+          </a>
+        </span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var titles = { en: 'Privacy Policy · Bookwove', es: 'Política de Privacidad · Bookwove' };
+        var btns = document.querySelectorAll('[data-set-lang]');
+        function applyLang(lang) {
+          document.documentElement.setAttribute('data-active-lang', lang);
+          document.documentElement.lang = lang;
+          document.title = titles[lang] || titles.en;
+          btns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === lang ? 'true' : 'false');
+          });
+          try {
+            window.localStorage.setItem('bookwove:docs_lang', lang);
+          } catch (e) {}
+        }
+        applyLang(document.documentElement.getAttribute('data-active-lang') || 'en');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(btn.getAttribute('data-set-lang'));
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
